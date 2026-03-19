@@ -655,6 +655,72 @@ export default function HimmSite() {
         </div>
       </section>
 
+      {/* CALCULATOR */}
+      <section
+        id="kalkulaator"
+        style={{ background: "#0a0a0a", padding: "7rem 4rem" }}
+      >
+        <div className="reveal">
+          <SectionTag>Hinnakalkulaator</SectionTag>
+          <h2
+            style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+              fontWeight: 900,
+              fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+              lineHeight: 0.95,
+              textTransform: "uppercase",
+              color: "#f0ede8",
+              marginBottom: "1rem",
+            }}
+          >
+            Arvuta
+            <br />
+            orienteeruv hind
+          </h2>
+          <p
+            style={{
+              color: "#a0a0a0",
+              fontSize: "1rem",
+              marginBottom: "2.5rem",
+              maxWidth: 560,
+            }}
+          >
+            Kasuta kalkulaatorit ligikaudse hinna saamiseks. Täpse pakkumise
+            saad pärast päringu saatmist.
+          </p>
+          <div
+            style={{
+              background: "#1c1c1c",
+              border: "1px solid #333333",
+              position: "relative",
+              overflow: "hidden",
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 3,
+                background: "#d4601a",
+              }}
+            />
+            <iframe
+              src="https://himm-calc.replit.app"
+              title="HIMM OÜ Hinnakalkulaator"
+              style={{
+                width: "100%",
+                height: 760,
+                border: "none",
+                display: "block",
+              }}
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* WHY */}
       <section
         id="why"
