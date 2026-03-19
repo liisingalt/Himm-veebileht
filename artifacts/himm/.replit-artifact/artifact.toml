@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "HIMM OÜ — Metallitööd Saaremaal"
+version = "1.0.0"
+id = "artifacts/himm"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19659
+
+[services.development]
+run = "pnpm --filter @workspace/himm run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/himm", "run", "build" ]
+publicDir = "artifacts/himm/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19659"
+BASE_PATH = "/"
