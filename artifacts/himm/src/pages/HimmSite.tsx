@@ -10,6 +10,8 @@ export default function HimmSite() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,13 +62,32 @@ export default function HimmSite() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      alert("Palun täida vähemalt nimi, e-post ja kirjeldus.");
+      setSubmitError("Palun täida vähemalt nimi, e-post ja kirjeldus.");
       return;
     }
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+      const res = await fetch(`${base}/api/submissions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setSubmitError(data.error ?? "Saatmine ebaõnnestus. Proovi uuesti.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Ühenduse viga. Proovi uuesti.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -1207,31 +1228,37 @@ export default function HimmSite() {
                 }
               />
             </FormGroup>
+            {submitError && (
+              <p style={{ color: "#e55", fontSize: "0.85rem", marginBottom: "0.5rem" }}>
+                {submitError}
+              </p>
+            )}
             <button
               type="submit"
+              disabled={submitting}
               style={{
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: 700,
                 fontSize: "0.9rem",
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
-                background: "#d4601a",
+                background: submitting ? "#8a3f10" : "#d4601a",
                 color: "#f0ede8",
                 border: "none",
                 padding: "1rem 2.4rem",
-                cursor: "pointer",
+                cursor: submitting ? "not-allowed" : "pointer",
                 width: "100%",
                 marginTop: "0.5rem",
                 transition: "background 0.2s",
               }}
-              onMouseEnter={(e) =>
-                ((e.target as HTMLElement).style.background = "#b84e10")
-              }
-              onMouseLeave={(e) =>
-                ((e.target as HTMLElement).style.background = "#d4601a")
-              }
+              onMouseEnter={(e) => {
+                if (!submitting) (e.target as HTMLElement).style.background = "#b84e10";
+              }}
+              onMouseLeave={(e) => {
+                if (!submitting) (e.target as HTMLElement).style.background = "#d4601a";
+              }}
             >
-              Saada päring →
+              {submitting ? "Saadan…" : "Saada päring →"}
             </button>
             <p
               style={{
