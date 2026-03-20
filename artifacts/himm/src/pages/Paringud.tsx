@@ -18,6 +18,7 @@ export default function Paringud() {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [expanded, setExpanded] = useState<number | null>(null);
 
   const login = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,190 +55,6 @@ export default function Paringud() {
     });
   };
 
-  const styles = {
-    page: {
-      minHeight: "100vh",
-      background: "#0a0a0a",
-      color: "#e8e0d5",
-      fontFamily: "'Barlow', sans-serif",
-      fontWeight: 300,
-      padding: "0",
-    } as React.CSSProperties,
-    header: {
-      background: "#111",
-      borderBottom: "2px solid #d4601a",
-      padding: "20px 40px",
-      display: "flex",
-      alignItems: "center",
-      gap: "20px",
-    } as React.CSSProperties,
-    logo: {
-      fontFamily: "'Barlow Condensed', sans-serif",
-      fontWeight: 900,
-      fontSize: "22px",
-      color: "#d4601a",
-      letterSpacing: "0.08em",
-      textTransform: "uppercase" as const,
-      textDecoration: "none",
-    } as React.CSSProperties,
-    heading: {
-      fontFamily: "'Barlow Condensed', sans-serif",
-      fontWeight: 900,
-      fontSize: "14px",
-      letterSpacing: "0.12em",
-      textTransform: "uppercase" as const,
-      color: "#888",
-      margin: "0",
-    } as React.CSSProperties,
-    loginWrap: {
-      display: "flex",
-      flexDirection: "column" as const,
-      alignItems: "center",
-      justifyContent: "center",
-      minHeight: "70vh",
-      gap: "24px",
-    } as React.CSSProperties,
-    loginBox: {
-      background: "#1c1c1c",
-      border: "1px solid #2a2a2a",
-      borderRadius: "4px",
-      padding: "48px 40px",
-      width: "100%",
-      maxWidth: "360px",
-      display: "flex",
-      flexDirection: "column" as const,
-      gap: "16px",
-    } as React.CSSProperties,
-    loginTitle: {
-      fontFamily: "'Barlow Condensed', sans-serif",
-      fontWeight: 900,
-      fontSize: "24px",
-      letterSpacing: "0.06em",
-      color: "#e8e0d5",
-      margin: "0 0 8px",
-    } as React.CSSProperties,
-    input: {
-      background: "#111",
-      border: "1px solid #333",
-      borderRadius: "2px",
-      color: "#e8e0d5",
-      padding: "12px 14px",
-      fontSize: "15px",
-      fontFamily: "'Barlow', sans-serif",
-      fontWeight: 300,
-      outline: "none",
-      width: "100%",
-      boxSizing: "border-box" as const,
-    } as React.CSSProperties,
-    btn: {
-      background: "#d4601a",
-      color: "#fff",
-      border: "none",
-      borderRadius: "2px",
-      padding: "13px",
-      fontFamily: "'Barlow Condensed', sans-serif",
-      fontWeight: 700,
-      fontSize: "15px",
-      letterSpacing: "0.08em",
-      textTransform: "uppercase" as const,
-      cursor: "pointer",
-      width: "100%",
-    } as React.CSSProperties,
-    errorMsg: {
-      color: "#e55",
-      fontSize: "13px",
-      textAlign: "center" as const,
-    } as React.CSSProperties,
-    content: {
-      padding: "40px",
-      maxWidth: "1100px",
-      margin: "0 auto",
-    } as React.CSSProperties,
-    tableTitle: {
-      fontFamily: "'Barlow Condensed', sans-serif",
-      fontWeight: 900,
-      fontSize: "28px",
-      letterSpacing: "0.04em",
-      color: "#e8e0d5",
-      margin: "0 0 8px",
-    } as React.CSSProperties,
-    count: {
-      color: "#888",
-      fontSize: "14px",
-      marginBottom: "32px",
-    } as React.CSSProperties,
-    empty: {
-      textAlign: "center" as const,
-      color: "#666",
-      padding: "80px 0",
-      fontSize: "15px",
-    } as React.CSSProperties,
-    grid: {
-      display: "grid",
-      gap: "16px",
-    } as React.CSSProperties,
-    card: {
-      background: "#1c1c1c",
-      border: "1px solid #2a2a2a",
-      borderRadius: "4px",
-      padding: "24px 28px",
-    } as React.CSSProperties,
-    cardTop: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "flex-start",
-      marginBottom: "14px",
-      gap: "12px",
-      flexWrap: "wrap" as const,
-    } as React.CSSProperties,
-    cardName: {
-      fontFamily: "'Barlow Condensed', sans-serif",
-      fontWeight: 700,
-      fontSize: "20px",
-      color: "#e8e0d5",
-      letterSpacing: "0.04em",
-    } as React.CSSProperties,
-    cardDate: {
-      color: "#666",
-      fontSize: "13px",
-      whiteSpace: "nowrap" as const,
-    } as React.CSSProperties,
-    metaRow: {
-      display: "flex",
-      gap: "24px",
-      flexWrap: "wrap" as const,
-      marginBottom: "12px",
-    } as React.CSSProperties,
-    metaItem: {
-      fontSize: "14px",
-      color: "#aaa",
-    } as React.CSSProperties,
-    metaLabel: {
-      color: "#555",
-      marginRight: "4px",
-    } as React.CSSProperties,
-    service: {
-      display: "inline-block",
-      background: "#2a2a2a",
-      color: "#d4601a",
-      borderRadius: "2px",
-      padding: "2px 10px",
-      fontSize: "12px",
-      fontWeight: 600,
-      letterSpacing: "0.08em",
-      textTransform: "uppercase" as const,
-      marginBottom: "12px",
-    } as React.CSSProperties,
-    message: {
-      color: "#c8bfb5",
-      fontSize: "14px",
-      lineHeight: "1.65",
-      borderTop: "1px solid #2a2a2a",
-      paddingTop: "12px",
-      whiteSpace: "pre-wrap" as const,
-    } as React.CSSProperties,
-  };
-
   return (
     <>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -246,60 +63,240 @@ export default function Paringud() {
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@300;400;500&display=swap"
         rel="stylesheet"
       />
-      <div style={styles.page}>
-        <header style={styles.header}>
-          <a href="/" style={styles.logo}>HIMM OÜ</a>
-          <span style={styles.heading}>/ Päringud</span>
+      <style>{`
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: #0a0a0a; }
+        .paringud-table { width: 100%; border-collapse: collapse; }
+        .paringud-table th {
+          background: #1c1c1c;
+          color: #888;
+          font-family: 'Barlow Condensed', sans-serif;
+          font-weight: 700;
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          padding: 12px 16px;
+          text-align: left;
+          border-bottom: 2px solid #2a2a2a;
+        }
+        .paringud-table td {
+          padding: 13px 16px;
+          border-bottom: 1px solid #1e1e1e;
+          font-size: 14px;
+          color: #c8bfb5;
+          font-family: 'Barlow', sans-serif;
+          font-weight: 300;
+          vertical-align: top;
+        }
+        .paringud-table tr:hover td { background: #141414; }
+        .paringud-table tr.expanded-row td { background: #141414; }
+        .msg-preview { cursor: pointer; color: #8a8a8a; font-style: italic; }
+        .msg-full { white-space: pre-wrap; line-height: 1.6; }
+        .service-tag {
+          display: inline-block;
+          background: #2a2a2a;
+          color: #d4601a;
+          border-radius: 2px;
+          padding: 1px 8px;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          font-family: 'Barlow Condensed', sans-serif;
+        }
+        a.link-orange { color: #d4601a; text-decoration: none; }
+        a.link-orange:hover { text-decoration: underline; }
+        a.link-dim { color: #888; text-decoration: none; }
+        a.link-dim:hover { text-decoration: underline; }
+      `}</style>
+
+      <div style={{ minHeight: "100vh", background: "#0a0a0a", color: "#e8e0d5" }}>
+        <header style={{
+          background: "#111",
+          borderBottom: "2px solid #d4601a",
+          padding: "18px 40px",
+          display: "flex",
+          alignItems: "center",
+          gap: "20px",
+        }}>
+          <a href="/" style={{
+            fontFamily: "'Barlow Condensed', sans-serif",
+            fontWeight: 900,
+            fontSize: "22px",
+            color: "#d4601a",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            textDecoration: "none",
+          }}>HIMM OÜ</a>
+          <span style={{
+            fontFamily: "'Barlow Condensed', sans-serif",
+            fontWeight: 700,
+            fontSize: "13px",
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            color: "#555",
+          }}>/ Päringud</span>
         </header>
 
         {!authenticated ? (
-          <div style={styles.loginWrap}>
-            <form style={styles.loginBox} onSubmit={login}>
-              <h1 style={styles.loginTitle}>Admin sisselogimine</h1>
+          <div style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: "70vh",
+          }}>
+            <form
+              onSubmit={login}
+              style={{
+                background: "#1c1c1c",
+                border: "1px solid #2a2a2a",
+                borderRadius: "4px",
+                padding: "48px 40px",
+                width: "100%",
+                maxWidth: "360px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+              }}
+            >
+              <h1 style={{
+                fontFamily: "'Barlow Condensed', sans-serif",
+                fontWeight: 900,
+                fontSize: "24px",
+                letterSpacing: "0.06em",
+                color: "#e8e0d5",
+                margin: "0 0 8px",
+              }}>Admin sisselogimine</h1>
               <input
                 type="password"
                 placeholder="Parool"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                style={styles.input}
                 autoFocus
+                style={{
+                  background: "#111",
+                  border: "1px solid #333",
+                  borderRadius: "2px",
+                  color: "#e8e0d5",
+                  padding: "12px 14px",
+                  fontSize: "15px",
+                  fontFamily: "'Barlow', sans-serif",
+                  fontWeight: 300,
+                  outline: "none",
+                  width: "100%",
+                }}
               />
-              {error && <p style={styles.errorMsg}>{error}</p>}
-              <button type="submit" style={styles.btn} disabled={loading}>
+              {error && (
+                <p style={{ color: "#e55", fontSize: "13px", textAlign: "center", margin: 0 }}>
+                  {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  background: "#d4601a",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: "2px",
+                  padding: "13px",
+                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontWeight: 700,
+                  fontSize: "15px",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  cursor: loading ? "not-allowed" : "pointer",
+                  width: "100%",
+                }}
+              >
                 {loading ? "Laadin…" : "Logi sisse"}
               </button>
             </form>
           </div>
         ) : (
-          <div style={styles.content}>
-            <h2 style={styles.tableTitle}>Kõik päringud</h2>
-            <p style={styles.count}>{submissions.length} päringut kokku</p>
+          <div style={{ padding: "40px", maxWidth: "1300px", margin: "0 auto" }}>
+            <h2 style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+              fontWeight: 900,
+              fontSize: "28px",
+              letterSpacing: "0.04em",
+              color: "#e8e0d5",
+              margin: "0 0 6px",
+            }}>Kõik päringud</h2>
+            <p style={{ color: "#666", fontSize: "14px", margin: "0 0 28px" }}>
+              {submissions.length} päringut kokku
+            </p>
+
             {submissions.length === 0 ? (
-              <p style={styles.empty}>Ühtegi päringut ei ole veel.</p>
+              <p style={{ textAlign: "center", color: "#555", padding: "80px 0", fontSize: "15px" }}>
+                Ühtegi päringut ei ole veel.
+              </p>
             ) : (
-              <div style={styles.grid}>
-                {submissions.map((s) => (
-                  <div key={s.id} style={styles.card}>
-                    <div style={styles.cardTop}>
-                      <span style={styles.cardName}>{s.name}</span>
-                      <span style={styles.cardDate}>{formatDate(s.createdAt)}</span>
-                    </div>
-                    {s.service && <span style={styles.service}>{s.service}</span>}
-                    <div style={styles.metaRow}>
-                      <span style={styles.metaItem}>
-                        <span style={styles.metaLabel}>E-post:</span>
-                        <a href={`mailto:${s.email}`} style={{ color: "#d4601a" }}>{s.email}</a>
-                      </span>
-                      {s.phone && (
-                        <span style={styles.metaItem}>
-                          <span style={styles.metaLabel}>Tel:</span>
-                          <a href={`tel:${s.phone}`} style={{ color: "#aaa" }}>{s.phone}</a>
-                        </span>
-                      )}
-                    </div>
-                    <p style={styles.message}>{s.message}</p>
-                  </div>
-                ))}
+              <div style={{ overflowX: "auto" }}>
+                <table className="paringud-table">
+                  <thead>
+                    <tr>
+                      <th>Kuupäev</th>
+                      <th>Nimi</th>
+                      <th>Telefon</th>
+                      <th>E-post</th>
+                      <th>Teenus</th>
+                      <th>Sõnum</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {submissions.map((s) => (
+                      <tr key={s.id} className={expanded === s.id ? "expanded-row" : ""}>
+                        <td style={{ whiteSpace: "nowrap", color: "#666", fontSize: "13px" }}>
+                          {formatDate(s.createdAt)}
+                        </td>
+                        <td style={{ fontWeight: 400, color: "#e8e0d5" }}>{s.name}</td>
+                        <td>
+                          {s.phone ? (
+                            <a href={`tel:${s.phone}`} className="link-dim">{s.phone}</a>
+                          ) : (
+                            <span style={{ color: "#444" }}>—</span>
+                          )}
+                        </td>
+                        <td>
+                          <a href={`mailto:${s.email}`} className="link-orange">{s.email}</a>
+                        </td>
+                        <td>
+                          {s.service ? (
+                            <span className="service-tag">{s.service}</span>
+                          ) : (
+                            <span style={{ color: "#444" }}>—</span>
+                          )}
+                        </td>
+                        <td style={{ maxWidth: "340px" }}>
+                          {expanded === s.id ? (
+                            <span
+                              className="msg-full"
+                              onClick={() => setExpanded(null)}
+                              style={{ cursor: "pointer" }}
+                            >
+                              {s.message}
+                              <span style={{ color: "#555", marginLeft: "8px", fontSize: "12px" }}>
+                                ▲ peida
+                              </span>
+                            </span>
+                          ) : (
+                            <span
+                              className="msg-preview"
+                              onClick={() => setExpanded(s.id)}
+                              title="Kliki täisteksti nägemiseks"
+                            >
+                              {s.message.length > 80
+                                ? s.message.slice(0, 80) + "… ▼"
+                                : s.message}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
           </div>
