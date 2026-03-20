@@ -99,6 +99,7 @@ export default function HimmSite() {
 
       {/* NAV */}
       <nav
+        className="site-nav"
         style={{
           position: "fixed",
           top: 0,
@@ -130,6 +131,7 @@ export default function HimmSite() {
           HIMM<span style={{ color: "#d4601a" }}>.</span>OÜ
         </a>
         <ul
+          className="nav-links"
           style={{
             listStyle: "none",
             display: "flex",
@@ -198,6 +200,7 @@ export default function HimmSite() {
       {/* HERO */}
       <section
         id="hero"
+        className="section-hero"
         style={{
           minHeight: "100vh",
           display: "flex",
@@ -383,6 +386,7 @@ export default function HimmSite() {
 
       {/* NUMBERS BAR */}
       <div
+        className="numbers-bar"
         style={{
           background: "#1c1c1c",
           borderTop: "1px solid #333333",
@@ -412,6 +416,7 @@ export default function HimmSite() {
         ].map((item, i) => (
           <div
             key={i}
+            className="numbers-bar-item"
             style={{
               padding: "2.5rem 4rem",
               borderRight: i < 2 ? "1px solid #333333" : "none",
@@ -446,6 +451,7 @@ export default function HimmSite() {
       {/* ABOUT */}
       <section
         id="about"
+        className="section-about"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
@@ -555,9 +561,11 @@ export default function HimmSite() {
       {/* SERVICES */}
       <section
         id="services"
+        className="section-services"
         style={{ background: "#111111", padding: "7rem 4rem" }}
       >
         <div
+          className="services-header-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 1fr",
@@ -596,7 +604,7 @@ export default function HimmSite() {
           </p>
         </div>
         <div
-          className="reveal"
+          className="reveal services-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(2, 1fr)",
@@ -679,6 +687,7 @@ export default function HimmSite() {
       {/* CALCULATOR */}
       <section
         id="kalkulaator"
+        className="section-calculator"
         style={{ background: "#0a0a0a", padding: "7rem 4rem" }}
       >
         <div className="reveal">
@@ -745,6 +754,7 @@ export default function HimmSite() {
       {/* WHY */}
       <section
         id="why"
+        className="section-why"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1.4fr",
@@ -848,6 +858,7 @@ export default function HimmSite() {
       {/* PROCESS */}
       <section
         id="process"
+        className="section-process"
         style={{
           background: "#111111",
           padding: "7rem 4rem",
@@ -886,7 +897,7 @@ export default function HimmSite() {
           ideest detailini
         </h2>
         <div
-          className="reveal"
+          className="reveal process-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
@@ -896,6 +907,7 @@ export default function HimmSite() {
           }}
         >
           <div
+            className="process-line"
             style={{
               position: "absolute",
               top: "2rem",
@@ -986,6 +998,7 @@ export default function HimmSite() {
       {/* CONTACT */}
       <section
         id="contact"
+        className="section-contact"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1.2fr",
@@ -1126,6 +1139,7 @@ export default function HimmSite() {
           </div>
           <form onSubmit={handleSubmit}>
             <div
+              className="form-two-col"
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr",
@@ -1291,6 +1305,7 @@ export default function HimmSite() {
 
       {/* FOOTER */}
       <footer
+        className="site-footer"
         style={{
           background: "#1c1c1c",
           borderTop: "1px solid #333333",

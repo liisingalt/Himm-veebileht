@@ -156,3 +156,105 @@
 .service-card:hover::after {
   width: 100%;
 }
+
+/* =============================================
+   MOBILE RESPONSIVE — max-width 768px
+   Desktop inline styles are untouched.
+   These rules only override layout on mobile.
+   ============================================= */
+@media (max-width: 768px) {
+
+  /* NAV */
+  .site-nav {
+    padding: 1rem 1.5rem !important;
+  }
+  /* Hide all nav links except the CTA */
+  .nav-links li:not(:last-child) {
+    display: none !important;
+  }
+  .nav-links {
+    gap: 0 !important;
+  }
+
+  /* HERO */
+  .section-hero {
+    padding: 0 1.5rem 5rem !important;
+  }
+
+  /* NUMBERS BAR */
+  .numbers-bar {
+    grid-template-columns: 1fr !important;
+  }
+  .numbers-bar-item {
+    padding: 1.8rem 1.5rem !important;
+    border-right: none !important;
+    border-bottom: 1px solid #333333;
+  }
+  .numbers-bar-item:last-child {
+    border-bottom: none;
+  }
+
+  /* ABOUT */
+  .section-about {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+    padding: 4rem 1.5rem !important;
+  }
+
+  /* SERVICES */
+  .section-services {
+    padding: 4rem 1.5rem !important;
+  }
+  .services-header-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* CALCULATOR */
+  .section-calculator {
+    padding: 4rem 1.5rem !important;
+  }
+
+  /* WHY */
+  .section-why {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+    padding: 4rem 1.5rem !important;
+  }
+
+  /* PROCESS */
+  .section-process {
+    padding: 4rem 1.5rem !important;
+  }
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2.5rem 1rem !important;
+  }
+  .process-line {
+    display: none !important;
+  }
+
+  /* CONTACT */
+  .section-contact {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+    padding: 4rem 1.5rem !important;
+  }
+
+  /* CONTACT FORM — name + phone side by side → stack */
+  .form-two-col {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    padding: 1.5rem !important;
+  }
+}
