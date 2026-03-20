@@ -14,3 +14,35 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Create a new contact form submission
+ */
+export const CreateSubmissionBody = zod.object({
+  name: zod.string(),
+  phone: zod.string().optional(),
+  email: zod.string(),
+  service: zod.string().optional(),
+  message: zod.string(),
+});
+
+/**
+ * @summary List all submissions (admin)
+ */
+export const ListSubmissionsHeader = zod.object({
+  "x-admin-password": zod.string(),
+});
+
+export const ListSubmissionsResponse = zod.object({
+  submissions: zod.array(
+    zod.object({
+      id: zod.number(),
+      name: zod.string(),
+      phone: zod.string(),
+      email: zod.string(),
+      service: zod.string(),
+      message: zod.string(),
+      createdAt: zod.string(),
+    }),
+  ),
+});

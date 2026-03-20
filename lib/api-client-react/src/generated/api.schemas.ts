@@ -8,3 +8,29 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface CreateSubmissionRequest {
+  name: string;
+  phone?: string;
+  email: string;
+  service?: string;
+  message: string;
+}
+
+export interface SubmissionResponse {
+  id: number;
+  name: string;
+  phone: string;
+  email: string;
+  service: string;
+  message: string;
+  createdAt: string;
+}
+
+export interface SubmissionListResponse {
+  submissions: SubmissionResponse[];
+}
+
+export interface ErrorResponse {
+  error: string;
+}
